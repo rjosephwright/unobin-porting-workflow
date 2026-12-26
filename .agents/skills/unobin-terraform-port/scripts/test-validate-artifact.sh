@@ -34,6 +34,8 @@ expect_success audit "${testdata}/valid-pass-audit.md"
 expect_success audit "${testdata}/valid-fail-audit.md"
 expect_failure audit "${testdata}/invalid-pass-delta-audit.md"
 expect_failure audit "${testdata}/invalid-pass-findings-audit.md"
+expect_failure audit "${testdata}/invalid-pass-missing-remnant-check-audit.md"
+expect_failure audit "${testdata}/invalid-pass-remnants-audit.md"
 expect_success evidence "${testdata}/valid-evidence.md" "${testdata}/valid-resource-spec.md"
 expect_failure evidence "${testdata}/invalid-evidence.md" "${testdata}/valid-resource-spec.md"
 expect_failure evidence "${testdata}/invalid-headerless-evidence.md" \

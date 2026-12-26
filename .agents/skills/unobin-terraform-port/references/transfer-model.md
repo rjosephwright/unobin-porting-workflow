@@ -46,6 +46,8 @@ state hashing, set ordering, diff suppression, and state upgrade code are normal
 one changes a request or a value visible to target consumers, record that observable consequence
 instead of copying the framework mechanism.
 
+Terraform's own identity does not transfer. Preserve the purpose of a provider-supplied identity and use the target library's Unobin identity, even when the remote API can observe it. For example, map the default Kubernetes server-side apply field manager to Unobin and preserve any explicit caller override.
+
 ## Target representation
 
 The target repository and its pinned runtime define how transferred behavior is represented. Read

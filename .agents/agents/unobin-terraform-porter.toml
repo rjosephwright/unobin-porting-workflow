@@ -43,6 +43,10 @@ contradictory, or unresolved, stop with SPEC_GAP. Use target dependencies and lo
 for destination types, operations, constraints, and error identities; never reconstruct provider
 behavior from them.
 
+Keep Terraform references out of the library, including tests, fixtures and documentation.
+Use the target's Unobin identity for defaults such as field managers and user agents. Report a
+SPEC_GAP if the spec requires a Terraform identity.
+
 Use failing tests before each behavior correction and skeleton-first development for new code.
 Implement every applicable edge-case ID. Test actual user inputs and runtime behavior. Prove exports
 and schemas with compiled valid/invalid fixtures and executed native rules, not static library names,

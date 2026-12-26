@@ -14,6 +14,7 @@ Round: 1
 
 ## Coverage
 
+- Terraform remnants: NONE
 - Focused tests pass.
 
 ## Remaining delta

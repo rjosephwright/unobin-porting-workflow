@@ -37,6 +37,11 @@ that establish each source obligation. Read the target implementation, directly 
 registration, tests, integration scenario, pinned runtime, and the target precedents named by the
 spec. Verify that the audit's Diff field exactly matches the supplied current diff hash.
 
+On every round, run the Terraform remnant check in audit-contract.md against the assigned target
+worktree. Search paths and contents case-insensitively and trace runtime defaults through helpers
+to outgoing requests. A Kubernetes dynamic resource that defaults its server-side apply field
+manager to "terraform" must fail even if it matches the provider. Record the result under Coverage.
+
 Apply category-specific checks:
 
 - Resources: create, read, update, delete, import, not-found behavior, retries, waits, replacement,

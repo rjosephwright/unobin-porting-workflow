@@ -157,6 +157,13 @@ def validate_audit(path: Path) -> None:
     if not round_text.isdigit() or int(round_text) < 1:
         raise InvalidArtifact(f"invalid audit round: {round_text}")
     bodies = {heading: section(text, heading) for heading in AUDIT_SECTIONS}
+    remnants = bullet_field(bodies["## Coverage"], "Terraform remnants")
+    if remnants not in {"NONE", "FOUND", "BLOCKED"}:
+        raise InvalidArtifact(f"invalid Terraform remnant check: {remnants}")
+    if remnants == "FOUND" and status != "FAIL":
+        raise InvalidArtifact("Terraform remnants require a FAIL audit")
+    if remnants == "BLOCKED" and status != "BLOCKED":
+        raise InvalidArtifact("incomplete Terraform remnant check requires a BLOCKED audit")
     if status == "PASS" and bodies["## Findings"] != "- None.":
         raise InvalidArtifact("PASS audit contains findings")
     if status == "FAIL":

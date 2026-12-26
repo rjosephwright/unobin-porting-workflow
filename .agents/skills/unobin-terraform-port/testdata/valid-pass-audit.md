@@ -14,6 +14,8 @@ Round: 1
 
 ## Coverage
 
+- Terraform remnants: NONE
+- Searched target paths and contents and verified the default field manager is `unobin`.
 - Focused tests pass.
 
 ## Remaining delta

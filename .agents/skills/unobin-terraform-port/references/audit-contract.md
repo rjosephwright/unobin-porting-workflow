@@ -21,6 +21,8 @@ Round: <positive-integer>
 
 ## Coverage
 
+- Terraform remnants: NONE | FOUND | BLOCKED
+- Paths searched and default identities verified in outgoing requests.
 - Provider source, target implementation, helpers, and tests inspected.
 - Construct entry filename follows the category convention in `../SKILL.md`.
 
@@ -37,6 +39,25 @@ For a `PASS` audit, the Findings section must contain exactly `- None.`; omit th
 findings table. A `PASS` audit also has exactly `- None.` under remaining delta. `FAIL` and `BLOCKED`
 must state the remaining work. For later rounds, verify prior findings and inspect the immediate
 interactions of the correction; do not repeat an unchanged first-round source inventory.
+
+## Terraform remnant check
+
+On every round, search the full target library, including unchanged helpers and new files. Run both commands from the assigned worktree root. They match `terraform` as a case-insensitive substring and exclude workflow files and build output. Exit code 1 from `git grep` means no matches.
+
+```sh
+git grep --untracked -n -i -F terraform -- . \
+  ':(exclude).agents' ':(exclude).codex' ':(exclude)_output' ':(exclude)AGENTS.md'
+git ls-files --cached --others --exclude-standard -- ':(icase)*terraform*' \
+  ':(exclude).agents' ':(exclude).codex' ':(exclude)_output' ':(exclude)AGENTS.md'
+```
+
+Inspect matches in filenames, identifiers, imports, strings, diagnostics, comments, tests, fixtures, examples and documentation. Even when the search is clean, trace user agents, tags and field managers to the outgoing request. For Kubernetes dynamic resources, verify that server-side apply defaults `fieldManager` to the Unobin identity and respects explicit caller overrides.
+
+Record the scope and result under Coverage.
+
+- Use `NONE` only when the library is clean. Explain any matches confined to porting infrastructure.
+- Use `FOUND` and return `FAIL` for any remnant. Cite each location and the required correction. Route library defects to `PORT_GAP` and a spec that requires Terraform identity to `SPEC_GAP`.
+- Use `BLOCKED` and return `BLOCKED` if the check cannot finish. State why.
 
 ## Native input contract
 
